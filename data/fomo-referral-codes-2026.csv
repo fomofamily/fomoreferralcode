@@ -1,0 +1,14 @@
+code,invite_url,verification_status,protocol_discount_pct,standard_spot_rate_pct,discounted_spot_rate_pct,third_party_cashback_promise_pct,counterparty_risk,pre_trade_window,x_cashtag_override,notes
+FREEFEES,https://fomo.family/r/freefees,verified_primary,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Primary verified partner code; native protocol discount applied automatically on eligible percentage fills
+OFFFEE,https://fomo.family/r/offfee,verified_alternate,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Identical 10 percent native protocol discount backup code
+CODE10,https://fomo.family/r/code10,verified_alternate,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Identical 10 percent native protocol discount backup code
+DEAL,code_audit_only,third_party_handle,10,0.50,0.45,12.5,manual_owner_send_required,before_first_trade,blocked_if_x_signup,Protocol cap remains 0.45 percent; external rebate relies on manual code-owner Send transfer ($1 min)
+JOIN2026,code_audit_only,third_party_handle,10,0.50,0.45,15.0,manual_owner_send_required,before_first_trade,blocked_if_x_signup,Protocol cap remains 0.45 percent; external rebate relies on off-protocol code-owner Send transfer ($1 min)
+GEMQUEENX,code_audit_only,third_party_handle,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Community handle subject to 10 percent protocol cap (0.45 percent spot tier)
+VIP50,code_audit_only,third_party_handle,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Name references VIP50 while on-chain spot discount caps at 10 percent (0.45 percent)
+SMARTUSER,code_audit_only,third_party_handle,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Community handle subject to 10 percent protocol cap (0.45 percent spot tier)
+SAVE2026,code_audit_only,third_party_handle,10,0.50,0.45,0,none,before_first_trade,blocked_if_x_signup,Community handle subject to 10 percent protocol cap (0.45 percent spot tier)
+WIC10,code_audit_only,unverified_or_renamed,0,0.50,0.50,0,broken_handle_risk,expired_if_renamed,blocked_if_x_signup,Illustrative legacy/renamed handle scenario per Help #15171268 username rename rule
+SAVE100,code_audit_only,invalid_claim_audit,0,0.50,0.50,0,misleading_claim,none,none,Invalid 100 percent fee-waiver claim; Fomo protocol maximum discount is 10 percent off 0.50 percent
+GET30,code_audit_only,invalid_claim_audit,0,0.50,0.50,0,misleading_claim,none,none,Invalid 30 percent protocol fee-waiver claim; exceeds Help #15171268 maximum 10 percent cut
+

@@ -1,0 +1,16 @@
+chain_or_venue,route_type,order_size_usd,standard_fee_formula,freefees_fee_formula,referral_discount_applies,network_gas_policy,min_sell_usdc,referrer_share_25_of_net,affiliate_share_50_of_net,source_article
+Solana,lowest_fee_route,<5 USDC,0.10 USDC fixed,0.10 USDC fixed,no,covered_by_fomo_sol_gas_and_rent,2,0.025 USDC,0.050 USDC,help_14436214
+Solana,lowest_fee_route,5 to 47.49 USDC,2.00%,2.00%,no,covered_by_fomo_sol_gas_and_rent,2,0.50% of volume,1.00% of volume,help_14436214
+Solana,lowest_fee_route,47.50 to 189.99 USDC,0.95 USDC fixed,0.95 USDC fixed,no,covered_by_fomo_sol_gas_and_rent,2,0.2375 USDC,0.4750 USDC,help_14436214
+Solana,lowest_fee_route,>=190 USDC,0.50%,0.45%,yes_10_pct_off,covered_by_fomo_sol_gas_and_rent,2,0.1125% of volume,0.2250% of volume,help_14436214_and_15171268
+Solana,other_solana_routes,any_size_above_floor,0.50% (min 0.95 USDC),0.45% (min 0.95 USDC),above_0.95_floor,covered_by_fomo_sol_gas_and_rent,2,25% of collected fee,up to 50% of collected fee,help_14436214
+Base,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
+BNB Chain,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
+Monad,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
+Ethereum,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas,5,0.1125% of volume,0.2250% of volume,help_14436214_and_15171789
+Robinhood Chain,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
+Arc,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas_native_usdc,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
+Elysium,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas_native_hype,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
+Lower-Fee Major Tokens,excluded_spot_tier,BTC ETH SOL BNB and select majors,0.05%,0.05%,no,varies_by_chain,2_or_5,0.0125% of volume,0.0250% of volume,help_14436535_and_15171268
+Non-Spot Derivatives,excluded_instrument,non_spot_contracts,venue_tier,venue_tier,no,venue_collateral,varies,not_applicable_to_spot_code,partner_program_rules,help_15171268
+
