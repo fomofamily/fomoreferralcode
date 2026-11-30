@@ -127,22 +127,22 @@ Many older guides claim adding a referral code after signup is never possible. O
                    /                               \
     +-----------------------------+     Have you executed Trade #1 yet?
     | AUTO-ATTRIBUTED BY X LINK   |               /             \
-    | (Nov 10, 2026 X Integration)|            YES (>=1)        NO (0 trades)
+    | (Nov 10, 2026 Integration)  |            YES (>=1)        NO (0 trades)
     | 10% spot discount is active |             /                 \
-    | automatically. Friend codes |   +------------------+   Did you open via
+    | automatically. Friend codes |   +-------------------+  Did you open via
     | CANNOT be added later.      |   | PERMANENTLY LOCKED|  fomo.family/r/freefees
-    +-----------------------------+   | No code changes  |   before signup?
-                                      | possible after   |     /          \
-                                      | trade #1.        |   YES          NO (App Store)
-                                      +------------------+    |             |
+    +-----------------------------+   | No code changes   |  before signup?
+                                      | possible after    |    /          \
+                                      | trade #1.         |  YES          NO (App Store)
+                                      +-------------------+   |             |
                                                               v             v
-                                                 +------------------+  +------------------+
-                                                 | SUPPORT ATTACH   |  | LOGIN PROMPT FIX |
-                                                 | Portfolio -> Gear|  | Re-open app /    |
-                                                 | -> Help & Support|  | web link before  |
-                                                 | -> Contact support| | trade #1 to type |
-                                                 | Request FREEFEES |  | FREEFEES inline  |
-                                                 +------------------+  +------------------+
+                                                 +-------------------+  +-------------------+
+                                                 | SUPPORT ATTACH    |  | LOGIN PROMPT FIX  |
+                                                 | Portfolio -> Gear |  | Re-open app / web |
+                                                 | -> Help & Support |  | link before trade |
+                                                 | -> Contact support|  | #1 to paste code  |
+                                                 | Request FREEFEES  |  | FREEFEES inline   |
+                                                 +-------------------+  +-------------------+
 ```
 
 ### Exact Pre-First-Trade Recovery Procedure (`0` Trades Completed)
@@ -154,7 +154,9 @@ If you signed up without an X Cashtag link, have **0 executed trades**, and no r
 3. Send this exact request message:
 
 ```text
-Hi Fomo Support, I signed up via https://fomo.family/r/freefees (referral code FREEFEES) and have not placed my first trade yet. Could you verify my account and attach referral code FREEFEES prior to my first order? Thank you.
+Hi Fomo Support, I signed up via https://fomo.family/r/freefees
+(referral code FREEFEES) and have not placed my first trade yet.
+Could you verify and attach code FREEFEES before my first order? Thank you.
 ```
 
 ### Critical Immutability Rules (`#15171268`)
@@ -176,7 +178,7 @@ Across social feeds and video descriptions, third-party promoters advertise wild
 | **`DEAL`** / **`JOIN2026`** | Advertises 12.5% to 15% external fee cashback | **`0.45%`** on-protocol (`10%` max) | **Manual Counterparty Transfer:** Fomo itself pays **0% native trader cashback**. Any promised `12.5%`/`15%` rebate relies on a third party sending USDC manually via Fomo Send ([`#14436791`](https://help.fomo.family/en/articles/14436791-sending-to-another-fomo-user) enforces a `$1.00` minimum Send, and [`#17832635`](https://help.fomo.family/en/articles/17832635-creator-rewards) aggregates daily referral totals rather than exposing individual per-trade trader logs). | **Protocol Capped at 10%; External Rebate Unverified** |
 | **`VIP50`** / **`GEMQUEENX`** / **`SMARTUSER`** / **`SAVE2026`** | Branded community or terminal handles | **`0.45%`** (`0.50% -> 0.45%`) | Names like `VIP50` can look like a 50% VIP discount tier, yet official protocol mechanics still grant only the flat 10% cut (`0.45%`). | **Protocol Capped at 10%** |
 | **`WIC10`** (illustrative renamed handle pattern) | Legacy unverified code strings | Reverts to **`0.50%`** if renamed/deleted | Under `#15171268`, if a user renames or deletes their Fomo account, their old `fomo.family/r/<oldname>` string stops crediting new signups immediately. | **Unverified / Rename Risk** |
-| **`SAVE100`** / **`GET30`** / **`family25trade`** | Advertises 25%, 30%, or 100% trading fee waivers | Invalid (`0%` beyond `10%` cap) | No promo, invite, or referral string reduces percentage fees below `0.45%` (`10%` off). Claims of 25%–100% off trading fees misrepresent standard referrer share (`25%`) or Solana gas coverage. | **Misleading Claim** |
+| **`SAVE100`** / **`GET30`** / **`family25trade`** | Advertises 25%, 30%, or 100% trading fee waivers | Invalid (`0%` beyond `10%` cap) | No promo, invite, or referral string reduces percentage fees below `0.45%` (`10%` off). Claims of 25%-100% off trading fees misrepresent standard referrer share (`25%`) or Solana gas coverage. | **Misleading Claim** |
 
 > **Why Zero Counterparty Risk Matters:** A trader choosing **`FREEFEES`** receives Fomo's hard-coded maximum `10%` spot fee discount (`0.45%`) deterministically on every qualifying trade without tracking private wallets, trusting third-party spreadsheets, or waiting on `$1.00` manual Send thresholds.
 
@@ -193,10 +195,10 @@ On Solana, order fees depend on order size and whether the **lowest-fee route** 
 | Solana Route | Order Size Tier (USDC) | Standard Rate | With **`FREEFEES`** | Does Referral Cut Apply? | Network Gas & Rent Policy |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Lowest-fee route** | Under `5 USDC` (`< $5`) | **`0.10 USDC`** flat | **`0.10 USDC`** flat | **No** (fixed amount unchanged) | Covered by Fomo (`$0.00`) |
-| **Lowest-fee route** | `5 USDC` to `47.50 USDC` | **`2.00%`** (`$0.10–$0.95`) | **`2.00%`** | **No** (small-order fixed curve unchanged) | Covered by Fomo (`$0.00`) |
+| **Lowest-fee route** | `5 USDC` to `47.50 USDC` | **`2.00%`** (`$0.10-$0.95`) | **`2.00%`** | **No** (small-order fixed curve unchanged) | Covered by Fomo (`$0.00`) |
 | **Lowest-fee route** | `47.50 USDC` to `189.99 USDC` | **`0.95 USDC`** flat | **`0.95 USDC`** flat | **No** (fixed minimum unchanged) | Covered by Fomo (`$0.00`) |
 | **Lowest-fee route** | **`190 USDC` and up (`>= $190`)** | `0.50%` | **`0.45%`** (`10%` Saved) | **Yes** (`0.50% -> 0.45%`) | Covered by Fomo (`$0.00`) |
-| **Other Solana routes** | Below `~211 USDC` / Above | `0.50%` (`0.95 USDC` min) | `0.45%` (`0.95 USDC` min) | **Above the `0.95 USDC` minimum** | Covered by Fomo (`$0.00`) |
+| **Other Solana routes** | Above `$211.11` (`0.45% > $0.95`) | `0.50%` (`0.95 USDC` min) | `0.45%` (`0.95 USDC` min) | **Above `$211.11 USDC` (above `0.95` floor)** | Covered by Fomo (`$0.00`) |
 
 ### B. The 7 EVM Networks & Excluded Instruments (`#14436558`, `#14436535`, `#15171789`)
 
@@ -266,8 +268,8 @@ Full open CSV model stored in [`./data/fomo-fee-schedule-2026.csv`](./data/fomo-
 
 | Order Size | Solana Lowest-Fee (Standard) | Solana Lowest-Fee (`FREEFEES`) | EVM 7 Chains (`FREEFEES` + Quote Gas) | Typical `1.00%` Speed Terminals (Plus SOL Priority/Tip) | Key Takeaway |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`$5`** (`$5` min preset) | `$0.10` (`2.00%`) | **`$0.10`** (`2.00%`) | `$0.0225` + EVM gas | `$0.05` + SOL tip/gas | Under `$190` Solana, Fomo absorbs SPL rent (`~0.00204 SOL`) & gas |
-| **`$50`** | `$0.95` | **`$0.95`** | `$0.225` + EVM gas | `$0.50` + SOL tip/gas | Solana lowest route switches to `$0.95` cap from `$47.50–$189.99` |
+| **`$5`** (`$5` min preset) | `$0.10` (`2.00%`) | **`$0.10`** (`2.00%`) | `$0.0225` + EVM gas | `$0.05` + SOL tip/gas | Under `$190` Solana, Fomo absorbs first-time SPL token account rent & priority fees |
+| **`$50`** | `$0.95` | **`$0.95`** | `$0.225` + EVM gas | `$0.50` + SOL tip/gas | Solana lowest route switches to `$0.95` cap from `$47.50-$189.99` |
 | **`$190`** (**Threshold**) | `$0.95` (`0.50%`) | **`$0.855`** (**`0.45%`**) | `$0.855` + EVM gas | `$1.90` + SOL tip/gas | **Referral `10%` discount activates cleanly at `$190`+ on Solana** |
 | **`$1,000`** | `$5.00` | **`$4.50`** (`$0.50` saved) | `$4.50` + EVM gas | `$10.00` + SOL tip/gas | **`55%` lower platform fee** than `1.00%` terminals (`$4.50` vs `$10.00`) |
 | **`$10,000`** | `$50.00` | **`$45.00`** (`$5.00` saved) | `$45.00` + EVM gas | `$100.00` + SOL tip/gas | `$55.00` saved per trade vs `1.00%` terminals before gas savings |

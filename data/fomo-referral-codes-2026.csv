@@ -11,4 +11,3 @@ SAVE2026,code_audit_only,third_party_handle,10,0.50,0.45,0,none,before_first_tra
 WIC10,code_audit_only,unverified_or_renamed,0,0.50,0.50,0,broken_handle_risk,expired_if_renamed,blocked_if_x_signup,Illustrative legacy/renamed handle scenario per Help #15171268 username rename rule
 SAVE100,code_audit_only,invalid_claim_audit,0,0.50,0.50,0,misleading_claim,none,none,Invalid 100 percent fee-waiver claim; Fomo protocol maximum discount is 10 percent off 0.50 percent
 GET30,code_audit_only,invalid_claim_audit,0,0.50,0.50,0,misleading_claim,none,none,Invalid 30 percent protocol fee-waiver claim; exceeds Help #15171268 maximum 10 percent cut
-

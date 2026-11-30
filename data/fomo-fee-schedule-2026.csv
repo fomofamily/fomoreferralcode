@@ -13,4 +13,3 @@ Arc,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas_nativ
 Elysium,evm_spot_route,any_size,0.50%,0.45%,yes_10_pct_off,user_paid_quote_gas_native_hype,2,0.1125% of volume,0.2250% of volume,help_14436214_and_14436558
 Lower-Fee Major Tokens,excluded_spot_tier,BTC ETH SOL BNB and select majors,0.05%,0.05%,no,varies_by_chain,2_or_5,0.0125% of volume,0.0250% of volume,help_14436535_and_15171268
 Non-Spot Derivatives,excluded_instrument,non_spot_contracts,venue_tier,venue_tier,no,venue_collateral,varies,not_applicable_to_spot_code,partner_program_rules,help_15171268
-
