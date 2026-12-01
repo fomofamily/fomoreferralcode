@@ -3,14 +3,66 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://fomofamily.github.io/fomoreferralcode/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://fomofamily.github.io/fomoreferralcode/fomo-referral-code-preview-1280x640.png</image:loc>
       <image:title>Fomo Referral Code FREEFEES (10% Spot Fee Discount &amp; Protocol Rewards)</image:title>
-      <image:caption>Verified Fomo referral code FREEFEES (alternates OFFFEE and CODE10): 0.45% spot rate, Solana gas and rent covered, and 25%-50% referral and affiliate rewards.</image:caption>
+      <image:caption>Verified Fomo Family and Fomo App referral code FREEFEES (alternates OFFFEE and CODE10): 0.45% spot tier, Solana gas and rent covered, and 25%-50% rewards.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/official-invite-card-freefees.png</image:loc>
+      <image:title>Official Fomo Invite Preview Card for Code FREEFEES</image:title>
+      <image:caption>Live preview banner showing @freefees invited you to join fomo for 10% off fees.</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://fomofamily.github.io/fomoreferralcode/how-to-enter/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/screen-1-signin.jpg</image:loc>
+      <image:title>Fomo App Step 1 Apple ID and Google Sign In</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/screen-2-username.jpg</image:loc>
+      <image:title>Fomo App Step 2 Reserve Permanent Username Handle</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/screen-3-paste-code.jpg</image:loc>
+      <image:title>Fomo App Step 3 Enter Referral Code Modal with Paste Button</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/screen-4-lowercase-freefees.jpg</image:loc>
+      <image:title>Fomo App Step 4 Lowercase freefees Code Entry</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/screen-5-uppercase-freefees.jpg</image:loc>
+      <image:title>Fomo App Step 5 Uppercase FREEFEES Confirmation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fomofamily.github.io/fomoreferralcode/assets/screens/screen-6-discount-applied-banner.jpg</image:loc>
+      <image:title>Fomo App Step 6 Green 10% Discount Applied Banner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fomofamily.github.io/fomoreferralcode/after-signup/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fomofamily.github.io/fomoreferralcode/audit/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fomofamily.github.io/fomoreferralcode/referral-program/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
-
