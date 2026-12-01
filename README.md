@@ -16,6 +16,7 @@
 [![Open CLI & CSV Data](https://img.shields.io/badge/Open_Tooling-Python_CLI_%26_CSV-8b5cf6?style=flat-square)](./scripts/fomo_fee_audit.py)
 [![Help Center #15171268](https://img.shields.io/badge/Verified-Help_%2315171268_%26_%2314436214-27272a?style=flat-square)](https://help.fomo.family/en/articles/15171268-how-referral-codes-and-fee-discounts-work)
 [![Affiliate Program $16.3M+](https://img.shields.io/badge/Affiliate_Payouts-%2416.3M%2B_Paid-10b981?style=flat-square)](https://fomo.family/affiliates)
+[![Interactive Hub](https://img.shields.io/badge/Interactive_Hub-GitHub_Pages-0ea5e9?style=flat-square&logo=githubpages&logoColor=white)](https://fomofamily.github.io/fomoreferralcode/)
 [![iOS App Store](https://img.shields.io/badge/iOS_App_Store-id6741115427-black?style=flat-square&logo=apple&logoColor=white)](https://apps.apple.com/us/app/fomo-never-miss-out/id6741115427)
 [![Google Play](https://img.shields.io/badge/Google_Play-family.fomo.app-16a34a?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=family.fomo.app)
 [![Sibling Hub](https://img.shields.io/badge/8--Chain_Terminal_Hub-fomofamily%2Ffomofamily-6366f1?style=flat-square&logo=github&logoColor=white)](https://fomofamily.github.io/fomofamily/)
@@ -83,6 +84,22 @@ Structured protocol metadata summarizing [Help Center `#15171268`](https://help.
 | **Native Protocol Cashback / Cash Bonus** | **`0%`** native cashback and **no token/airdrop guarantee** (`Terms §8.3(i)`); savings apply directly at swap execution | `fomo.family/terms` & `#15171268` |
 | **Referrer & Affiliate Commission** | **25%** standard user share across 8 chains; **up to 50%** for approved creators via [`fomo.family/affiliates`](https://fomo.family/affiliates) (`$16.3M+` paid to date) | Help `#15171268`, `#14478825`, `/affiliates` |
 | **Official Mobile Apps & Web** | iOS App Store (`id6741115427`) &middot; Google Play (`family.fomo.app`) &middot; Web (`fomo.family`) | FOMO Labs Inc. Official Storefronts |
+
+### Keyword Cluster & Multi-Spoke Architecture (Non-Cannibalizing Map)
+
+```text
++---------------------------------------------------------------------------+
+| HUB: Fomo Referral Code FREEFEES (fomofamily.github.io/fomoreferralcode/) |
+| Priority: "fomo referral code", "fomo app referral code", "FREEFEES"      |
++---------------------------------------------------------------------------+
+   |
+   +-- Spoke 1: /how-to-enter/     -> 6 Mobile Screens, Paste & WebViews
+   +-- Spoke 2: /after-signup/     -> 0-Trade Recovery & X Cashtag Rule
+   +-- Spoke 3: /audit/            -> Official vs Partner Sec. 8.3 & CSV
+   +-- Spoke 4: /referral-program/ -> 25%-50% Yield, Solana ATA & 12h EVM
+   +-- CLI Verifier: ./scripts/fomo_fee_audit.py (Solana <$190 & 7 EVMs)
+   +-- Machine Feeds: ./data/*.csv, ./data/fomo-quick-answers-2026.json
+```
 
 ---
 
@@ -227,9 +244,11 @@ Help Center [`#14436214`](https://help.fomo.family/en/articles/14436214-trading-
 | **Solana Lowest-Fee Route** | `47.50` to `189.99 USDC` | `0.95 USDC` flat | `0.95 USDC` flat | No (fixed floor unchanged) | Covered by Fomo (`$0.00`) |
 | **Solana Lowest-Fee Route** | **`>= 190 USDC`** | `0.50%` | **`0.45%`** (`10%` off) | **Yes (`0.50% -> 0.45%`)** | Covered by Fomo (`$0.00`) |
 | **Other Solana Routes** | Above `$211.11` (`0.45% > $0.95`) | `0.50%` (`0.95` min) | `0.45%` (`0.95` min) | **Above `211.11 USDC`** | Covered by Fomo (`$0.00`) |
-| **7 EVM Chains** (`Base`, `BNB`, `Monad`, `ETH`, `Robinhood`, `Arc`, `Elysium`) | Any spot size (`2` USDC min sell; `5` USDC on ETH) | `0.50%` | **`0.45%`** (`10%` off) | **Yes (all sizes)** | User-paid gas shown in quote |
-| **Lower-Fee Major Tokens** (`BTC`, `ETH`, `SOL`, `BNB`, etc.) | Any qualifying size | `0.05%` | **`0.05%`** | No (excluded tier) | Varies by network |
+| **7 EVM Chains** (`Base`, `BNB`, `Monad`, `ETH`, `Robinhood 4663`, `Arc 5042`, `Elysium 99901`) | Any spot (`2` USDC min sell; `5` USDC on ETH [`#15171789`](https://help.fomo.family/en/articles/15171789-why-does-a-trade-fail-or-require-a-minimum-amount)) | `0.50%` | **`0.45%`** (`10%` off) | **Yes (all sizes)** | User-paid gas (`USDG` `0.50` min on RH; `USDC` Arc; `HYPE` Elysium) |
+| **Lower-Fee Major Tokens** ([`#14436535`](https://help.fomo.family/en/articles/14436535-browsing-tokens-on-fomo): `BTC`, `ETH`, `SOL`, `BNB`) | Any qualifying size | `0.05%` | **`0.05%`** | No (excluded tier) | Varies by network |
 | **Non-Spot Derivatives** | Position notional | Venue tier | Unchanged | No (excluded tier) | Collateral margin model |
+
+> **Additional Fee & Deposit Rules (`#14436214` & `#18030364`):** Apple Pay and debit card deposits start at `$5` with zero Fomo fee markup. Certain launchpad tokens display smart-contract `Token tax` charges directly inside quote details, and EVM swaps surface a `High network fee` confirmation prompt if L1 gas runs high relative to swap size.
 
 ### Run the Open-Source Fee Verifier (`scripts/fomo_fee_audit.py`)
 
@@ -240,6 +259,16 @@ python scripts/fomo_fee_audit.py 100 --chain solana
 python scripts/fomo_fee_audit.py 190 --chain solana
 python scripts/fomo_fee_audit.py 1000 --chain base --trades 40 --json
 ```
+
+### Single-Order Break-Even Math (`$5` to `$10,000` Orders)
+
+| Order Size | Solana Lowest-Fee (Standard) | Solana Lowest-Fee (`FREEFEES`) | EVM 7 Chains (`FREEFEES` + Quote Gas) | Typical `1.00%` Terminals (Plus Gas/Tip) | Key Takeaway |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`$5`** (`$5` min preset) | `$0.10` (`2.00%`) | **`$0.10`** (`2.00%`) | `$0.0225` + EVM gas | `$0.05` + gas | Below `$190` on Solana, Fomo absorbs SPL token account rent & priority fees |
+| **`$50`** | `$0.95` | **`$0.95`** | `$0.225` + EVM gas | `$0.50` + gas | Solana lowest route switches to fixed `$0.95` cap across `$47.50-$189.99` |
+| **`$190`** (**Threshold**) | `$0.95` (`0.50%`) | **`$0.855`** (**`0.45%`**) | `$0.855` + EVM gas | `$1.90` + gas | **Referral `10%` spot discount activates cleanly at `$190+` on Solana** |
+| **`$1,000`** | `$5.00` | **`$4.50`** (`$0.50` saved) | `$4.50` + EVM gas | `$10.00` + gas | **`55%` lower platform fee** than `1.00%` terminals (`$4.50` vs `$10.00`) |
+| **`$10,000`** | `$50.00` | **`$45.00`** (`$5.00` saved) | `$45.00` + EVM gas | `$100.00` + gas | `$55.00` saved per swap vs `1.00%` terminals before Solana gas savings |
 
 ### Monthly Spot Volume Savings & Commission Matrix (`./data/fomo-fee-schedule-2026.csv`)
 
@@ -256,9 +285,9 @@ python scripts/fomo_fee_audit.py 1000 --chain base --trades 40 --json
 
 ## 9. Username Renames, X Handle Locks, Security & Anti-Phishing Rules
 
-1. **Username Rename Rule (`#15171268`):** Changing your username keeps prior referred traders, **but old `fomo.family/r/<old>` links immediately stop crediting new signups**. Connecting an X account (`#14436204`) locks your handle to your X username until unlinked. Account deletion (`#14436208`) permanently severs all referrals.
-2. **Non-Custodial Key Architecture (`#15171587`, `#14468822`):** Apple or Google login provisions dedicated Solana and 7-chain EVM addresses backed by distributed split keys (`fomo.family/export-key`). Enable an **authenticator app first** (`#17831975`), optional passkey, biometric Screen Lock (mobile) or 6-digit PIN (`#18233030`, web).
-3. **Zero Telegram Bots & Zero Wallet Connect Required (`#17456238`):** Never connect Phantom, MetaMask, or Solflare to claim `FREEFEES`, never install third-party `.apk` packages, and treat any promise of airdrop tokens/points as non-compliant under `Terms §8.3(i)`. Official invites resolve strictly on **`https://fomo.family/r/`**.
+1. **Username Rename Rule (`#15171268`):** Changing your username keeps prior referred traders, **but old `fomo.family/r/<old>` links immediately stop crediting new signups**. Connecting an X account ([`#14436204`](https://help.fomo.family/en/articles/14436204-connecting-your-x-twitter-account)) locks your handle to your X username until unlinked. Account deletion ([`#14436208`](https://help.fomo.family/en/articles/14436208-how-to-delete-your-fomo-account)) permanently deletes your referral code and severs attribution (`Terms §5` prohibits selling or transferring handles).
+2. **Non-Custodial Key Architecture (`#15171587`, `#14468822`):** Apple or Google login provisions dedicated Solana and 7-chain EVM addresses backed by distributed MPC split keys ([`fomo.family/export-key`](https://fomo.family/export-key)). Configure an **authenticator app first** (`#17831975`; no backup recovery codes exist), optional passkey, biometric Screen Lock (mobile) or 6-digit PIN (`#18233030`, web in an extension-free browser profile).
+3. **Zero Telegram Bots & Platform Context (`#17456238`, `#17831973`):** Never connect Phantom, MetaMask, or Solflare to claim `FREEFEES`, never install third-party `.apk` packages, and treat any promise of airdrop tokens/points as non-compliant under `Terms §8.3(i)`. Manual thesis following (`#15171239`), **Clans** up to `150` members (`#17831973`), Web **Discover** filters (`#18098507`), and Robinhood Chain tokenized equities regional restrictions (`#17832633`, `Terms §11`) keep the platform compliant. Official invites resolve strictly on **`https://fomo.family/r/`**.
 
 ---
 
@@ -315,10 +344,10 @@ python scripts/fomo_fee_audit.py 1000 --chain base --trades 40 --json
 
 ### Connected Ecosystem Hubs & Official Citations
 
-- **Sibling 8-Chain Terminal Hub:** [`https://fomofamily.github.io/fomofamily/`](https://fomofamily.github.io/fomofamily/) ([`fomofamily/fomofamily`](https://github.com/fomofamily/fomofamily))
-- **Official FOMO Labs & Storefronts:** [`fomo.family`](https://fomo.family) | [`fomo.family/affiliates`](https://fomo.family/affiliates) | [`fomo.family/release-notes`](https://fomo.family/release-notes) | [`fomo.family/terms`](https://fomo.family/terms) | [App Store (`id6741115427`)](https://apps.apple.com/us/app/fomo-never-miss-out/id6741115427) | [Google Play (`family.fomo.app`)](https://play.google.com/store/apps/details?id=family.fomo.app)
-- **Live Help Center Citations:** [`#15171268 Referrals`](https://help.fomo.family/en/articles/15171268-how-referral-codes-and-fee-discounts-work) | [`#14436214 Trading Fees`](https://help.fomo.family/en/articles/14436214-trading-fees-on-fomo) | [`#14478825 Affiliates`](https://help.fomo.family/en/articles/14478825-the-affiliate-and-creator-program) | [`#17832635 Creator Rewards`](https://help.fomo.family/en/articles/17832635-creator-rewards) | [`#14436558 Supported Chains`](https://help.fomo.family/en/articles/14436558-supported-chains) | [`#14436791 Sending`](https://help.fomo.family/en/articles/14436791-sending-to-another-fomo-user) | [`Features Collection`](https://help.fomo.family/en/collections/19294006-features) | [`Trading Collection`](https://help.fomo.family/en/collections/19292780-trading)
-- **FomoFamilyWeb Portals:** [Referral Walkthrough](https://fomofamilyweb.com/referral-code/) | [Promo Code Audit](https://fomofamilyweb.com/referral-code/audit/) | [Fee Schedule](https://fomofamilyweb.com/fees/) | [FAQ](https://fomofamilyweb.com/faq/) | [Security Audit](https://fomofamilyweb.com/is-fomo-safe/) | [8 Chains](https://fomofamilyweb.com/chains/) | [Terminal Comparisons](https://fomofamilyweb.com/compare/) | [Wallet Guide](https://fomofamilyweb.com/wallet/) | [Clans](https://fomofamilyweb.com/clans/) | [Download Hub](https://fomofamilyweb.com/download/)
+- **Sibling 8-Chain Terminal Hub:** [`https://fomofamily.github.io/fomofamily/`](https://fomofamily.github.io/fomofamily/) ([`fomofamily/fomofamily`](https://github.com/fomofamily/fomofamily) | [`github.com/fomofamily`](https://github.com/fomofamily))
+- **Official FOMO Labs & Storefronts:** [`fomo.family`](https://fomo.family) | [`fomo.family/affiliates`](https://fomo.family/affiliates) | [`fomo.family/export-key`](https://fomo.family/export-key) | [`fomo.family/blog`](https://fomo.family/blog) | [`fomo.family/release-notes`](https://fomo.family/release-notes) | [`fomo.family/terms`](https://fomo.family/terms) | [App Store (`id6741115427`)](https://apps.apple.com/us/app/fomo-never-miss-out/id6741115427) | [Google Play (`family.fomo.app`)](https://play.google.com/store/apps/details?id=family.fomo.app)
+- **Live Help Center Citations:** [`Help Home`](https://help.fomo.family/en/) | [`#15171268 Referrals`](https://help.fomo.family/en/articles/15171268-how-referral-codes-and-fee-discounts-work) | [`#14436214 Trading Fees`](https://help.fomo.family/en/articles/14436214-trading-fees-on-fomo) | [`#14478825 Affiliates`](https://help.fomo.family/en/articles/14478825-the-affiliate-and-creator-program) | [`#17832635 Creator Rewards`](https://help.fomo.family/en/articles/17832635-creator-rewards) | [`#14436558 Supported Chains`](https://help.fomo.family/en/articles/14436558-supported-chains) | [`#14436791 Sending`](https://help.fomo.family/en/articles/14436791-sending-to-another-fomo-user) | [`#14436535 0.05% Tokens`](https://help.fomo.family/en/articles/14436535-browsing-tokens-on-fomo) | [`#15171789 Min Sell`](https://help.fomo.family/en/articles/15171789-why-does-a-trade-fail-or-require-a-minimum-amount) | [`#14436204 X Lock`](https://help.fomo.family/en/articles/14436204-connecting-your-x-twitter-account) | [`#14436208 Deletion`](https://help.fomo.family/en/articles/14436208-how-to-delete-your-fomo-account) | [`Features Collection`](https://help.fomo.family/en/collections/19294006-features) | [`Trading Collection`](https://help.fomo.family/en/collections/19292780-trading)
+- **FomoFamilyWeb Portals:** [Referral Walkthrough](https://fomofamilyweb.com/referral-code/) | [Promo Code Audit](https://fomofamilyweb.com/referral-code/audit/) | [Fee Schedule](https://fomofamilyweb.com/fees/) | [FAQ](https://fomofamilyweb.com/faq/) | [Security Audit](https://fomofamilyweb.com/is-fomo-safe/) | [8 Chains](https://fomofamilyweb.com/chains/) | [Terminal Comparisons](https://fomofamilyweb.com/compare/) | [Wallet Guide](https://fomofamilyweb.com/wallet/) | [Apple Pay ($5 Min)](https://fomofamilyweb.com/apple-pay-memecoins/) | [Gasless Solana](https://fomofamilyweb.com/gasless-trading/) | [How to Use](https://fomofamilyweb.com/how-to-use/) | [Stock Tokens](https://fomofamilyweb.com/stocks/) | [Clans](https://fomofamilyweb.com/clans/) | [Download Hub](https://fomofamilyweb.com/download/) | [RSS Feed](https://fomofamilyweb.com/feed.xml) | [`llms.txt`](https://fomofamilyweb.com/llms.txt)
 - **Cloud Portals, Notebooks & Community:** [GitBook Technical Spec](https://fomo-family.gitbook.io/fomo-family-referral-code/) | [GitHub Gist Verification](https://gist.github.com/fomofamily/e3e59b9df2cd6854cd5e9b3501fb2ceb) | [Google Colab Simulator](https://colab.research.google.com/drive/1W9M4jTGhqejUxFoCFSAADq079DiQXw7p?usp=sharing) | [Google Sites #1](https://sites.google.com/view/fomo-family-referral-code) | [Google Sites #2](https://sites.google.com/view/fomo-app-referral-code) | [Apps Script #1](https://script.google.com/macros/s/AKfycbwASLUuM0aqRvHzLF6WteyQe0_9JCaNIglcMtJyD1Jb6TQ7eb_PVgZYMANs8G7wXdQOWg/exec) | [Apps Script #2](https://script.google.com/macros/s/AKfycbw2YFjQty3w6QQp55keZ1eIg8QiZHmBF-1pPTyo2Hvjq_et2P3H-hCE9HDIttrqQkgy/exec) | [Apps Script #3](https://script.google.com/macros/s/AKfycby3cpt9O3HH-jv3-8yBx5AN_gyMO3yWa0kWFyx3JCziSoIKXql8sdEmllA7uBTtZ1jIdw/exec) | [Medium](https://medium.com/@fomofamily/fomo-family-referral-code-2026-use-freefees-for-maximum-fee-discounts-34f80846f705) | [Substack](https://substack.com/@fomofamily) | [Telegraph #1](https://telegra.ph/Fomo-Family-Referral-Code-FREEFEES-Real-10-Fee-Discount-Guide-10-02) | [Telegraph #2](https://telegra.ph/Fomo-Family-Referral-Code-FREEFEES-Real-10-Fee-Discount-Guide-10-13) | [Gamma #1](https://gamma.app/docs/Fomo-App-Referral-Code-FREEFEES-The-Complete-Guide-yttbmd1eyii6emz?mode=doc) | [Gamma #2](https://gamma.app/docs/Fomo-App-Referral-Code-FREEFEES-10-Off-Trading-Fees-2026-sdci3bwstfylkyb?mode=doc) | [Gamma #3](https://gamma.app/docs/Fomo-App-Referral-Code-FREEFEES-10-Off-Trading-Fees-Verification--tvw16p1qjsvkxgv?mode=doc) | [X (@FomoFamilyWeb)](https://x.com/FomoFamilyWeb) | [Telegram](https://t.me/s/fomofamilychannel) | [Linktree](https://linktr.ee/fomofamilycrypto) | [CoinMarketCap](https://coinmarketcap.com/community/profile/fomofamily/) | [Reddit](https://www.reddit.com/user/fomofamily/) | [Pinterest](https://www.pinterest.com/fomofamily/) | [Behance](https://www.behance.net/fomofamily) | [Trustpilot](https://www.trustpilot.com/review/fomofamilyweb.com)
 
 ---

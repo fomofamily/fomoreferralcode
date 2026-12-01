@@ -70,7 +70,8 @@
         "https://coinmarketcap.com/community/profile/fomofamily/",
         "https://linktr.ee/fomofamilycrypto",
         "https://www.behance.net/fomofamily",
-        "https://www.pinterest.com/fomofamily/"
+        "https://www.pinterest.com/fomofamily/",
+        "https://gist.github.com/fomofamily/e3e59b9df2cd6854cd5e9b3501fb2ceb"
       ]
     },
     {
@@ -267,20 +268,38 @@
       </div>
     </section>
 
-    <!-- Interactive Platform Flow Selector -->
-    <section class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 sm:p-6 space-y-4">
-      <div class="space-y-1">
-        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Interactive Device Flow Selector</span>
-        <h2 class="text-xl font-bold text-white">Choose Your Signup Device to Avoid Cookie Loss</h2>
+    <!-- Interactive Platform Flow Selector + Desktop-to-Mobile QR Bridge -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Interactive Device Flow Selector</span>
+          <h2 class="text-xl font-bold text-white">Choose Your Signup Device to Avoid Cookie Loss</h2>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="setPlatformFlow('ios', this)" class="platform-btn min-h-[40px] px-4 py-2 rounded-lg text-xs font-mono font-semibold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 cursor-pointer transition">iPhone / iPad (iOS)</button>
+          <button type="button" onclick="setPlatformFlow('android', this)" class="platform-btn min-h-[40px] px-4 py-2 rounded-lg text-xs font-mono font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 cursor-pointer transition">Android (Google Play)</button>
+          <button type="button" onclick="setPlatformFlow('desktop', this)" class="platform-btn min-h-[40px] px-4 py-2 rounded-lg text-xs font-mono font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 cursor-pointer transition">Desktop Web &amp; QR Bridge</button>
+        </div>
+        <div id="platform-flow-output" class="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+          <div class="text-xs font-mono font-bold text-emerald-300">iOS Universal Link &amp; Direct Paste Flow</div>
+          <p class="text-sm text-zinc-200 leading-relaxed mt-1.5">1. Tap https://fomo.family/r/freefees inside Safari (never keep in X/Telegram in-app browser). 2. Universal Link routes through apple-app-site-association (/r/*). 3. Sign in with Apple ID, create handle, verify FREEFEES in box (tap Paste if empty) before Finish setup.</p>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2.5">
-        <button type="button" onclick="setPlatformFlow('ios', this)" class="platform-btn min-h-[40px] px-4 py-2 rounded-lg text-xs font-mono font-semibold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 cursor-pointer transition">iPhone / iPad (iOS)</button>
-        <button type="button" onclick="setPlatformFlow('android', this)" class="platform-btn min-h-[40px] px-4 py-2 rounded-lg text-xs font-mono font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 cursor-pointer transition">Android (Google Play)</button>
-        <button type="button" onclick="setPlatformFlow('desktop', this)" class="platform-btn min-h-[40px] px-4 py-2 rounded-lg text-xs font-mono font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 cursor-pointer transition">Desktop Web &amp; QR Bridge</button>
-      </div>
-      <div id="platform-flow-output" class="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <div class="text-xs font-mono font-bold text-emerald-300">iOS Universal Link &amp; Direct Paste Flow</div>
-        <p class="text-sm text-zinc-200 leading-relaxed mt-1.5">1. Tap https://fomo.family/r/freefees inside Safari (never keep in X/Telegram in-app browser). 2. Universal Link routes through apple-app-site-association (/r/*). 3. Sign in with Apple ID, create handle, verify FREEFEES in box (tap Paste if empty) before Finish setup.</p>
+
+      <div class="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-mono uppercase tracking-wider text-sky-300 font-semibold">Zero-Drop Mobile Handoff</span>
+          <h2 class="text-xl font-bold text-white">Scan QR Code Directly From Camera</h2>
+        </div>
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/90 p-3.5 flex items-center gap-3.5">
+          <div class="size-[76px] rounded-lg bg-white p-1 shrink-0 overflow-hidden shadow">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="QR code to open https://fomo.family/r/freefees" class="w-full h-full"><rect width="35" height="35" fill="#ffffff"/><path fill="#09090b" d="M3,3h7v1h-7zM11,3h2v1h-2zM15,3h4v1h-4zM21,3h3v1h-3zM25,3h7v1h-7zM3,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM19,4h1v1h-1zM21,4h1v1h-1zM25,4h1v1h-1zM31,4h1v1h-1zM3,5h1v1h-1zM5,5h3v1h-3zM9,5h1v1h-1zM12,5h1v1h-1zM15,5h1v1h-1zM19,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM27,5h3v1h-3zM31,5h1v1h-1zM3,6h1v1h-1zM5,6h3v1h-3zM9,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM17,6h2v1h-2zM20,6h1v1h-1zM22,6h1v1h-1zM25,6h1v1h-1zM27,6h3v1h-3zM31,6h1v1h-1zM3,7h1v1h-1zM5,7h3v1h-3zM9,7h1v1h-1zM13,7h2v1h-2zM17,7h1v1h-1zM19,7h5v1h-5zM25,7h1v1h-1zM27,7h3v1h-3zM31,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM12,8h1v1h-1zM15,8h2v1h-2zM18,8h3v1h-3zM22,8h1v1h-1zM25,8h1v1h-1zM31,8h1v1h-1zM3,9h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h7v1h-7zM11,10h2v1h-2zM14,10h2v1h-2zM18,10h3v1h-3zM22,10h2v1h-2zM3,11h1v1h-1zM5,11h2v1h-2zM8,11h3v1h-3zM12,11h2v1h-2zM16,11h1v1h-1zM18,11h1v1h-1zM20,11h4v1h-4zM25,11h1v1h-1zM28,11h1v1h-1zM30,11h2v1h-2zM3,12h1v1h-1zM5,12h1v1h-1zM12,12h1v1h-1zM15,12h4v1h-4zM21,12h5v1h-5zM27,12h1v1h-1zM31,12h1v1h-1zM6,13h2v1h-2zM9,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM19,13h3v1h-3zM24,13h2v1h-2zM27,13h1v1h-1zM29,13h2v1h-2zM3,14h1v1h-1zM5,14h2v1h-2zM8,14h1v1h-1zM10,14h1v1h-1zM13,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM26,14h2v1h-2zM31,14h1v1h-1zM4,15h1v1h-1zM7,15h3v1h-3zM11,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM17,15h2v1h-2zM20,15h1v1h-1zM22,15h1v1h-1zM28,15h2v1h-2zM5,16h3v1h-3zM10,16h2v1h-2zM13,16h1v1h-1zM17,16h1v1h-1zM19,16h2v1h-2zM22,16h2v1h-2zM25,16h1v1h-1zM29,16h3v1h-3zM3,17h1v1h-1zM6,17h1v1h-1zM8,17h2v1h-2zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM18,17h2v1h-2zM21,17h6v1h-6zM29,17h3v1h-3zM3,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM13,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM24,18h3v1h-3zM30,18h1v1h-1zM3,19h1v1h-1zM7,19h3v1h-3zM12,19h3v1h-3zM17,19h3v1h-3zM21,19h2v1h-2zM24,19h1v1h-1zM26,19h3v1h-3zM30,19h1v1h-1zM4,20h3v1h-3zM8,20h1v1h-1zM10,20h3v1h-3zM14,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM23,20h1v1h-1zM26,20h1v1h-1zM28,20h3v1h-3zM3,21h1v1h-1zM6,21h2v1h-2zM9,21h2v1h-2zM12,21h1v1h-1zM14,21h7v1h-7zM24,21h1v1h-1zM26,21h1v1h-1zM29,21h1v1h-1zM5,22h4v1h-4zM10,22h2v1h-2zM14,22h1v1h-1zM16,22h2v1h-2zM20,22h1v1h-1zM24,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM4,23h1v1h-1zM6,23h4v1h-4zM11,23h2v1h-2zM16,23h2v1h-2zM19,23h3v1h-3zM23,23h7v1h-7zM11,24h3v1h-3zM18,24h2v1h-2zM21,24h1v1h-1zM23,24h1v1h-1zM27,24h5v1h-5zM3,25h7v1h-7zM11,25h3v1h-3zM15,25h1v1h-1zM17,25h2v1h-2zM20,25h4v1h-4zM25,25h1v1h-1zM27,25h2v1h-2zM30,25h1v1h-1zM3,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM13,26h6v1h-6zM21,26h1v1h-1zM23,26h1v1h-1zM27,26h2v1h-2zM3,27h1v1h-1zM5,27h3v1h-3zM9,27h1v1h-1zM12,27h3v1h-3zM20,27h1v1h-1zM23,27h5v1h-5zM29,27h1v1h-1zM31,27h1v1h-1zM3,28h1v1h-1zM5,28h3v1h-3zM9,28h1v1h-1zM11,28h1v1h-1zM13,28h2v1h-2zM16,28h1v1h-1zM20,28h1v1h-1zM22,28h3v1h-3zM26,28h3v1h-3zM30,28h1v1h-1zM3,29h1v1h-1zM5,29h3v1h-3zM9,29h1v1h-1zM11,29h1v1h-1zM13,29h1v1h-1zM17,29h1v1h-1zM21,29h3v1h-3zM26,29h1v1h-1zM29,29h1v1h-1zM31,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM14,30h1v1h-1zM23,30h1v1h-1zM25,30h1v1h-1zM28,30h1v1h-1zM30,30h1v1h-1zM3,31h7v1h-7zM11,31h1v1h-1zM14,31h2v1h-2zM17,31h1v1h-1zM19,31h1v1h-1zM21,31h4v1h-4zM30,31h1v1h-1z"/></svg>
+          </div>
+          <div class="text-xs leading-snug min-w-0">
+            <div class="font-semibold text-white">fomo.family/r/freefees</div>
+            <p class="text-zinc-400 mt-1">Scanning with iOS Camera or Android Lens bypasses in-app WebView cookie stripping and opens Fomo cleanly.</p>
+          </div>
+        </div>
       </div>
     </section>
 
